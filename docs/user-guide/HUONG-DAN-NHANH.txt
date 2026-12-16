@@ -1,0 +1,65 @@
+HOLO Agriculture - HƯỚNG DẪN NHANH
+============================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Agriculture" trên màn hình. Cửa sổ bán hàng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     màn hình bán hàng; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome thay cửa sổ bán hàng: chuột phải biểu tượng khay > Mở bằng
+     trình duyệt (hoặc Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên
+     chính máy này; máy khác/điện thoại muốn vào thì dùng bản cài máy chủ (VPS).
+   - Lần đầu: nhập tên cửa hàng, tạo tài khoản chủ cửa hàng (mật khẩu + mã PIN).
+
+2. BÁN HÀNG
+   - Mở ca: nhập tiền mặt đầu ca (bắt buộc trước khi bán).
+   - Quét mã vạch hoặc gõ tên hàng (không cần dấu). Enter để thêm.
+   - Bán số lẻ (1,5 kg; 2,5 m): sửa ô số lượng rồi Enter.
+   - Phím tắt:  F1 về màn bán hàng   F2 đơn mới      F3 tìm hàng
+                F4 chọn khách        F8 giảm giá đơn F9 thanh toán
+                F10 in lại đơn trước Ctrl+Tab chuyển đơn
+                ↑↓ chọn dòng, + / - đổi số lượng, Delete xóa dòng
+   - Thanh toán: tiền mặt (tự tính tiền thừa), chuyển khoản (hiện mã VietQR),
+     thẻ, kết hợp, hoặc ghi nợ cho khách đã chọn.
+   - Giảm giá / sửa giá / ghi nợ vượt hạn mức / hủy đơn: nếu vượt quyền,
+     quản lý nhập PIN để duyệt.
+
+3. KẾT CA
+   - Menu "Ca làm việc" > Kết ca > nhập tiền mặt đếm thực tế. Lệch thì ghi chú.
+   - Phiếu kết ca được in, dữ liệu tự động sao lưu.
+
+4. VẬT TƯ, KHO VÀ CÔNG NỢ MÙA VỤ
+   - Vật tư: đơn vị cơ bản (Kg, Chai, Mét...) và đơn vị quy đổi (Bao 50 kg, Tấn,
+     Thùng 20 chai, Cuộn 400 m), mỗi đơn vị một mã vạch, giá. Thuốc BVTV ghi hoạt
+     chất, nhóm độc, cây trồng, sâu bệnh THEO NHÃN. Đánh dấu "Quản lý theo lô & hạn
+     dùng" khi tạo hàng (không đổi được sau khi đã nhập kho).
+   - Nhập hàng: chọn đại lý / nhà cung cấp, số chứng từ, mỗi dòng ghi SỐ LÔ và HẠN
+     DÙNG, tích "Đã kiểm tra chứng từ" rồi Xác nhận. Nợ phải trả đại lý tự tăng.
+   - Bán: máy tự xuất lô hạn gần trước, không bán lô hết hạn/cách ly/thu hồi.
+   - Mùa vụ: tạo vụ (ngày bắt đầu, kết thúc, hạn trả nợ cuối vụ) ở menu "Mùa vụ".
+     Bán ghi nợ thì đơn tự gắn vụ và hạn trả; đổi được ngay trên màn bán hàng.
+   - Thu nợ: menu "Nông hộ & công nợ" > chọn khách > Thu nợ (tiền) hoặc
+     Nông sản trừ nợ (chỉ ghi giá trị, không nhập kho nông sản). "In đối chiếu"
+     để khách ký xác nhận. "Nợ đến hạn & quá hạn" xem ai đã quá hạn theo vụ/vùng.
+   - Phí chậm trả: mặc định KHÔNG tính; bật trong Cài đặt nếu đã thỏa thuận với khách
+     và đã tự kiểm tra quy định về lãi suất.
+   - "Lô & hạn dùng": xem lô cận hạn/hết hạn, cách ly hoặc thu hồi lô, truy vết lô.
+   - "Trả NCC & hủy hàng": lập phiếu trả đại lý hoặc biên bản hủy hàng.
+   - Kiểm kê: tạo phiếu, nhập số đếm (hàng theo lô đếm từng lô), Chốt kiểm kê.
+   - Phần mềm KHÔNG tư vấn liều lượng, cách dùng thuốc BVTV hay phân bón. Người bán
+     và người dùng tự tuân thủ quy định về thuốc bảo vệ thực vật.
+   - In tem mã vạch: chọn hàng > In; tem mở trong trình duyệt để chọn máy in tem.
+
+5. SAO LƯU - RẤT QUAN TRỌNG
+   - Phần mềm tự sao lưu mỗi ngày, khi kết ca và khi thoát.
+   - Hãy vào "Sao lưu & khôi phục" đặt THƯ MỤC SAO LƯU NGOÀI (USB, ổ khác hoặc
+     thư mục OneDrive/Google Drive) để không mất dữ liệu khi hỏng ổ cứng.
+   - Dữ liệu nằm tại: %LOCALAPPDATA%\AgricultureHoloAI\data
+
+6. MÁY IN
+   - In hóa đơn im lặng dùng MÁY IN MẶC ĐỊNH của Windows: hãy đặt máy in hóa đơn
+     (58/80mm) làm mặc định. Chọn khổ giấy trong Cài đặt.
+
+7. GIẤY PHÉP
+   Phần mềm tự do theo GNU GPL v3 hoặc mới hơn (xem LICENSE.txt).
+   Không có bảo hành. Hóa đơn in ra là phiếu bán hàng nội bộ,
+   không phải hóa đơn điện tử theo quy định thuế.
