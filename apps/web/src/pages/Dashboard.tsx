@@ -87,8 +87,8 @@ export default function Dashboard() {
                     {d.top.map((it: any) => (
                       <tr key={it.key} className="border-b border-slate-100">
                         <td className="py-1.5">{it.label}</td>
-                        <td className="text-right tabular text-slate-500">{qty(it.qtyMilli)}</td>
-                        <td className="text-right font-semibold tabular">{money(it.netMinor)}</td>
+                        <td className="whitespace-nowrap pl-3 text-right tabular text-slate-500">{qty(it.qtyMilli)}</td>
+                        <td className="whitespace-nowrap pl-3 text-right font-semibold tabular">{money(it.netMinor)}</td>
                       </tr>
                     ))}
                   </tbody>

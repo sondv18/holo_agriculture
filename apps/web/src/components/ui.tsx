@@ -188,7 +188,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md', clo
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 lg:px-5">{children}</div>
-        {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-slate-200 px-4 py-3 lg:px-5">{footer}</div>}
+        {footer && <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-200 px-4 py-3 lg:px-5">{footer}</div>}
       </div>
     </div>
   );
@@ -228,7 +228,7 @@ export function Badge({ children, color = 'slate' }: { children: ReactNode; colo
     amber: 'bg-amber-100 text-amber-800',
     blue: 'bg-sky-100 text-sky-700',
   }[color];
-  return <span className={cx('inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold', c)}>{children}</span>;
+  return <span className={cx('inline-flex items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-semibold', c)}>{children}</span>;
 }
 
 export interface Column<T> {
@@ -289,7 +289,7 @@ export function Table<T>({ rows, columns, onRow, empty, rowKey }: { rows: T[]; c
           {rows.map((r) => (
             <tr key={rowKey(r)} className={cx('border-t border-slate-100', onRow && 'cursor-pointer hover:bg-brand-50')} onClick={onRow ? () => onRow(r) : undefined}>
               {columns.map((c) => (
-                <td key={c.key} className={cx('px-3 py-2', c.align === 'right' && 'text-right tabular', c.align === 'center' && 'text-center', c.className)}>
+                <td key={c.key} className={cx('px-3 py-2', c.align === 'right' && 'whitespace-nowrap text-right tabular', c.align === 'center' && 'text-center', c.className)}>
                   {c.render(r)}
                 </td>
               ))}

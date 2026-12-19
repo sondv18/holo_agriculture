@@ -211,7 +211,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const topNav = (
     <div className="theme-fixed menu-surface no-print hidden h-14 shrink-0 items-center gap-1 bg-slate-900 px-3 text-slate-200 lg:flex">
       <NavLink to="/" className="mr-2 flex items-center gap-2 font-bold text-white">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600">H</span>
+        <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 rounded-lg" />
         <span className="hidden xl:inline">HOLO Agriculture</span>
       </NavLink>
       {can('sales.create') && (
@@ -290,7 +290,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <aside className="theme-fixed menu-surface absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-slate-900 text-slate-200 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex h-14 items-center justify-between px-4 font-bold text-white">
               <span className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600">H</span>HOLO Agriculture
+                <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 rounded-lg" />HOLO Agriculture
               </span>
               <button className="rounded p-1 hover:bg-slate-800" onClick={() => setDrawer(false)} aria-label={t('Đóng menu')}>
                 <X size={20} />
@@ -314,7 +314,7 @@ export function Layout({ children }: { children: ReactNode }) {
       )}
       <aside className={cx('theme-fixed menu-surface no-print hidden shrink-0 flex-col bg-slate-900 text-slate-200', !horizontal && 'lg:flex', pos ? 'w-16' : 'w-60')}>
         <div className="flex h-14 items-center gap-2 px-4 font-bold text-white">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600">H</span>
+          <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 rounded-lg" />
           {!pos && <span>HOLO Agriculture</span>}
         </div>
         <nav className="flex-1 overflow-y-auto px-2 pb-4">{navList(pos)}</nav>
