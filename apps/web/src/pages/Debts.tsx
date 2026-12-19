@@ -28,12 +28,12 @@ export default function Debts() {
       <PageHeader
         title={t('Nợ đến hạn & quá hạn')}
         actions={
-          <Button variant="outline" onClick={() => void exp()}>
+          <Button data-tour="debts-export" variant="outline" onClick={() => void exp()}>
             <FileSpreadsheet size={16} /> Excel
           </Button>
         }
       />
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div data-tour="debts-filter" className="mb-4 flex flex-wrap items-center gap-3">
         <div className="w-56">
         <Select value={seasonId} onChange={(e) => setSeasonId(e.target.value)}>
           <option value="">{t('Mọi mùa vụ')}</option>
@@ -57,7 +57,7 @@ export default function Debts() {
         <Checkbox checked={onlyOverdue} onChange={setOnlyOverdue} label={t('Chỉ khoản đã quá hạn')} />
       </div>
       {d && (
-        <div className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-5 lg:gap-4">
+        <div data-tour="debts-buckets" className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-5 lg:gap-4">
           {BUCKETS.map((b) => (
             <Stat key={b} label={bucketLabel(b)} value={money(d.totals[b])} tone={b !== 'not_due' && d.totals[b] > 0 ? 'red' : undefined} />
           ))}

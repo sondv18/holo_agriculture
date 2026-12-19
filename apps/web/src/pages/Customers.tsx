@@ -31,13 +31,13 @@ export default function Customers() {
         title={t('Nông hộ & công nợ')}
         actions={
           can('customers.write') && (
-            <Button onClick={() => setEdit('new')}>
+            <Button data-tour="customers-add" onClick={() => setEdit('new')}>
               <Plus size={16} /> {t('Thêm khách')}
             </Button>
           )
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="customers-filter" className="mb-3 flex flex-wrap items-center gap-3">
         <Input
           className="w-72"
           placeholder={t('Tên, SĐT, mã khách…')}
@@ -57,6 +57,7 @@ export default function Customers() {
         </Select>
         <Checkbox checked={onlyDebt} onChange={setOnlyDebt} label={t('Chỉ khách đang nợ')} />
       </div>
+      <div data-tour="customers-list">
       <Table
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
@@ -71,6 +72,7 @@ export default function Customers() {
           { key: 'd', header: t('Đang nợ'), align: 'right', render: (r) => <span className={r.debtBalanceMinor > 0 ? 'font-bold text-red-600' : ''}>{money(r.debtBalanceMinor)}</span> },
         ]}
       />
+      </div>
       <Pager total={list.data?.total ?? 0} limit={50} offset={offset} onChange={setOffset} />
       {edit && <CustomerForm customer={edit === 'new' ? null : edit} onClose={() => setEdit(null)} />}
       {view && (
@@ -228,7 +230,7 @@ function CustomerDetail({ id, onClose, onEdit }: { id: string; onClose: () => vo
       title={d ? `${d.name} (${d.code})` : t('Khách hàng')}
       footer={
         d && (
-          <>
+          <div data-tour="customer-actions" className="flex flex-wrap justify-end gap-2">
             {can('customers.write') && (
               <Button variant="outline" onClick={() => onEdit(d)}>
                 {t('Sửa thông tin')}
@@ -257,13 +259,13 @@ function CustomerDetail({ id, onClose, onEdit }: { id: string; onClose: () => vo
                 <HandCoins size={16} /> {t('Thu nợ')}
               </Button>
             )}
-          </>
+          </div>
         )
       }
     >
       {d && (
         <>
-          <div className="mb-4 grid gap-3 sm:grid-cols-3">
+          <div data-tour="customer-detail" className="mb-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg bg-red-50 p-3">
               <div className="text-xs text-slate-500">{t('Đang nợ')}</div>
               <div className="text-2xl font-bold text-red-600 tabular">{money(d.debtBalanceMinor)}</div>

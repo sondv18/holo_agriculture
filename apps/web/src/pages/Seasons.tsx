@@ -34,19 +34,20 @@ export default function Seasons() {
         title={t('Mùa vụ')}
         actions={
           can('seasons.manage') && (
-            <Button onClick={() => setEdit({ name: '', startDate: today, endDate: today, dueDate: '', active: true })}>
+            <Button data-tour="seasons-add" onClick={() => setEdit({ name: '', startDate: today, endDate: today, dueDate: '', active: true })}>
               <Plus size={16} /> {t('Thêm mùa vụ')}
             </Button>
           )
         }
       />
-      <div className="mb-3">
+      <div data-tour="seasons-current" className="mb-3">
         <Alert kind="info">
           {cur
             ? t('Vụ hiện tại: {name}, hạn trả nợ {due}. Đơn bán chịu tự gắn vụ theo ngày bán; có thể đổi vụ hoặc hạn trả ngay trên màn bán hàng.', { name: cur.name, due: dIso(cur.dueDate) })
             : t('Chưa có vụ nào bao trùm hôm nay. Đơn bán chịu sẽ lấy hạn trả mặc định theo số ngày trong Cài đặt.')}
         </Alert>
       </div>
+      <div data-tour="seasons-list">
       <Table
         rows={list.data?.items ?? []}
         rowKey={(r) => r.id}
@@ -65,6 +66,7 @@ export default function Seasons() {
           },
         ]}
       />
+      </div>
       {edit && (
         <Modal
           open

@@ -43,10 +43,11 @@ export default function Suppliers() {
           )
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-3">
+      <div data-tour="suppliers-filter" className="mb-3 flex flex-wrap items-center gap-3">
         <Input className="w-72" placeholder={t('Tìm…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="text-sm text-slate-500">{t('Tổng nợ phải trả: {v}', { v: money(total) })}</span>
       </div>
+      <div data-tour="suppliers-list">
       <Table
         rows={list.data ?? []}
         rowKey={(r) => r.id}
@@ -60,6 +61,7 @@ export default function Suppliers() {
           { key: 's', header: '', render: (r) => (!r.active ? <Badge>{t('Ngừng')}</Badge> : null) },
         ]}
       />
+      </div>
       {view && <SupplierDebt supplier={view} onClose={() => setView(null)} onEdit={can('inventory.receive') ? () => { setEdit(view); setView(null); } : undefined} />}
       {edit && (
         <Modal open onClose={() => setEdit(null)} title={edit.id ? t('Sửa nhà cung cấp') : t('Thêm nhà cung cấp')} footer={<Button onClick={() => void save()} disabled={!edit.name?.trim()}>{t('Lưu')}</Button>}>

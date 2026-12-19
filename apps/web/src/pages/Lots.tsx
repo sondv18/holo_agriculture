@@ -38,17 +38,17 @@ export default function Lots() {
       <PageHeader
         title={t('Lô & hạn dùng')}
         actions={
-          <Button variant="outline" onClick={() => void download(`/lots?${qs}&format=xlsx`, 'ton-theo-lo.xlsx')}>
+          <Button data-tour="lots-export" variant="outline" onClick={() => void download(`/lots?${qs}&format=xlsx`, 'ton-theo-lo.xlsx')}>
             <Download size={16} /> {t('Xuất Excel')}
           </Button>
         }
       />
-      <div className="mb-3 grid gap-3 sm:grid-cols-3">
+      <div data-tour="lots-stats" className="mb-3 grid gap-3 sm:grid-cols-3">
         <Stat label={t('Lô hết hạn còn tồn')} value={sum.data?.expiredLots ?? '—'} tone={sum.data?.expiredLots ? 'red' : undefined} sub={t('Không bán được, cần trả NCC hoặc hủy')} />
         <Stat label={t('Lô cận hạn')} value={sum.data?.nearExpiryLots ?? '—'} sub={t('Hết hạn trong {n} ngày tới', { n: sum.data?.nearExpiryDays ?? 90 })} />
         <Stat label={t('Lô cách ly / thu hồi')} value={sum.data?.blockedLots ?? '—'} sub={t('Đang chặn bán')} />
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div data-tour="lots-filter" className="mb-3 flex flex-wrap items-center gap-2">
         <Tabs
           value={filter}
           onChange={setFilter}
@@ -72,6 +72,7 @@ export default function Lots() {
           ))}
         </Select>
       </div>
+      <div data-tour="lots-list">
       <Table
         rows={list.data?.items ?? []}
         rowKey={(r: any) => r.id}
@@ -97,6 +98,7 @@ export default function Lots() {
           { key: 'v', header: t('Giá trị'), align: 'right', render: (r: any) => money(r.valueMinor) },
         ]}
       />
+      </div>
       {list.data && (
         <div className="mt-2 text-right text-sm text-slate-600">
           {t('Tổng giá trị')}: <b>{money(list.data.totalValueMinor)}</b>
