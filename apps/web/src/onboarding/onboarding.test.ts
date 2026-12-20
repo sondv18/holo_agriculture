@@ -22,6 +22,7 @@ import {
   segmentForRoute,
   startStepForRoute,
   stepCounter,
+  gatedSteps,
   stepsForDevice,
   tourStatus,
   toursForRoute,
@@ -30,7 +31,7 @@ import {
 import { compareVersions, pendingWhatsNew } from './version.ts';
 import { CHECKLIST, CHECKLIST_PERM, FULL_JOURNEY, JOURNEYS, TOURS } from './tours/index.ts';
 import EN from './i18n.en.ts';
-import type { TourDef, Viewer } from './types.ts';
+import type { TourDef, TourStep, Viewer } from './types.ts';
 
 const memKV = (): KV & { m: Map<string, string> } => {
   const m = new Map<string, string>();
@@ -217,6 +218,28 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(resumePosition(cashier, r('products', 1), true, FULL_JOURNEY.id)).toBeNull();
     expect(resumePosition(segs, r('products', 1), true, 'khac')).toBeNull();
     expect(resumePosition(segs, null, true, FULL_JOURNEY.id)).toBeNull();
+  });
+
+  it('bước chờ mở bản ghi vẫn tính vào tổng, chỉ ngay sau bước có advanceWhen', () => {
+    const fake = { id: 'x', title: 'X', routes: ['/rooms'], steps: [] } as unknown as TourDef;
+    const steps = [
+      { title: 'Danh sách', target: 'list' },
+      { title: 'Bấm vào một dòng', target: 'row', advanceWhen: { appear: 'detail' } },
+      { title: 'Chi tiết', target: 'detail', optional: true },
+      { title: 'Nút', target: 'actions', optional: true },
+      { title: 'Lọc', target: 'filter' },
+      { title: 'Ghi chú', target: 'note', optional: true },
+    ] as TourStep[];
+    expect([...gatedSteps(fake, steps)]).toEqual([2, 3]);
+    // tổng không đổi khi bước chờ hiện ra; bấm "Tiếp" không mở thì bỏ khỏi tổng
+    expect(stepCounter(6, new Set([5]), 1)).toEqual({ current: 2, total: 5 });
+    expect(stepCounter(6, new Set([5]), 2)).toEqual({ current: 3, total: 5 });
+    expect(stepCounter(6, new Set([2, 3, 5]), 4)).toEqual({ current: 3, total: 3 });
+    // của app: hồ sơ nông hộ (2 bước sau khi mở khách), form sản phẩm
+    const cust = tour('customers');
+    expect([...gatedSteps(cust, stepsForDevice(cust, true))]).toEqual([3, 4]);
+    const prod = tour('products');
+    expect([...gatedSteps(prod, stepsForDevice(prod, true))]).toEqual([4]);
   });
 
   it('bộ đếm bước không tính bước bị bỏ qua', () => {
