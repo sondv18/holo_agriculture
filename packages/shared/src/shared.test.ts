@@ -8,6 +8,7 @@ import {
   parseMoney,
   parseQty,
   formatQty,
+  formatMoney,
   ratioBp,
   toBaseQty,
   normalizeSearch,
@@ -52,6 +53,12 @@ describe('money & qty', () => {
     expect(parseQty('1.2345')).toBeNull();
     expect(parseQty('abc')).toBeNull();
     expect(formatQty(1500)).toBe('1,5');
+  });
+  it('không in "-0" khi số bằng 0 mang dấu âm (vd. 0 * -1)', () => {
+    expect(formatMoney(-0)).toBe(formatMoney(0));
+    expect(formatMoney(0 * -1)).not.toContain('-');
+    expect(formatMoney(-1500)).toContain('-');
+    expect(formatQty(-0)).toBe('0');
   });
   it('parse tiền', () => {
     expect(parseMoney('1.234.567')).toBe(1234567);
