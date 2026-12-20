@@ -298,6 +298,9 @@ async function openRecord(page: Page, label: string, viewer: { permissions: stri
   const ok = await page.locator('[data-tour="customer-detail"].driver-active-element').isVisible().catch(() => false);
   if (!ok) errors.push(`[${label}] mở hồ sơ khách trong tour: không sang bước "customer-detail" (đang ở ${q?.step})`);
   else {
+    const total = (t?: string) => (t ?? '').match(/(\d+)\s*$/)?.[1];
+    if (total(q?.progress) !== total(p.progress)) errors.push(`[${label}] tổng "Bước x/y" đổi khi mở hồ sơ khách: "${p.progress}" → "${q?.progress}"`);
+    else console.log(`  ${label} bộ đếm khi mở hồ sơ khách: ${p.progress} → ${q?.progress}`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${label}-mo-ho-so-khach.png`) });
     await clickAndWaitChange(page, '.driver-popover-next-btn', q!.step);
     const r = await readPop(page, 4000);
