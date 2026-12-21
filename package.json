@@ -1,6 +1,6 @@
 {
   "name": "agriculture-holoai",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "description": "HOLO Agriculture - phần mềm quản lý cửa hàng vật tư nông nghiệp (lô, hạn dùng, công nợ mùa vụ): chạy trên 1 máy Windows hoặc trên máy chủ (VPS)",
