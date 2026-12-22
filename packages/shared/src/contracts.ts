@@ -245,6 +245,7 @@ export const StoreSettingsInput = z.object({
   showQrOnReceipt: z.boolean(),
   backupExternalDir: optText(400),
   backupPasswordEnabled: z.boolean().optional(),
+  backupOrdersExcel: z.boolean().optional(),
   updateCheckEnabled: z.boolean(),
   sessionIdleHours: z.number().int().min(1).max(72),
   nearExpiryDays: z.number().int().min(1).max(730).default(90),
