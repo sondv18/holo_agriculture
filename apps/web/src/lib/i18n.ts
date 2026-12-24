@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Ngôn ngữ giao diện: lưu trên máy (localStorage), mặc định tiếng Việt. Bản dịch có sẵn trong @agriculture/shared.
 import { translate, translateMessage, type Lang } from '@agriculture/shared';
+export { viDates } from '@agriculture/shared';
 import { useApp } from './store.ts';
 
 const KEY = 'ag.lang';

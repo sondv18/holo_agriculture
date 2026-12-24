@@ -7,7 +7,7 @@ import { Download, Search } from 'lucide-react';
 import { api, download, errMsg } from '../lib/api.ts';
 import { dIso, dt, money, qty } from '../lib/format.ts';
 import { toast, useApp } from '../lib/store.ts';
-import { t } from '../lib/i18n.ts';
+import { t, viDates } from '../lib/i18n.ts';
 import { Alert, Badge, Button, Field, Input, Modal, PageHeader, Select, Stat, Table, Tabs, Textarea } from '../components/ui.tsx';
 
 type Filter = 'attention' | 'near' | 'expired' | 'all';
@@ -145,7 +145,7 @@ function LotDetail({ id, onClose }: { id: string; onClose: () => void }) {
       <div className="space-y-4 text-sm">
         <div className="grid gap-2 sm:grid-cols-4">
           <Info label={t('Hạn dùng')} value={<>{dIso(lot.expiryDate)} <ExpiryBadge state={lot.expiryState} daysLeft={lot.daysLeft} /></>} />
-          <Info label={t('Ngày sản xuất')} value={lot.mfgDate ?? '—'} />
+          <Info label={t('Ngày sản xuất')} value={viDates(lot.mfgDate ?? '—')} />
           <Info label={t('Tồn')} value={`${qty(lot.qtyMilli)} ${lot.unitName}`} />
           <Info label={t('Trạng thái lô')} value={<Badge color={LOT_STATUS[lot.status as LotStatus][1]}>{t(LOT_STATUS[lot.status as LotStatus][0])}</Badge>} />
         </div>
